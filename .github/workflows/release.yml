@@ -1,0 +1,72 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Derive version
+        id: version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          manifest_version="$(python3 -c 'import json; print(json.load(open("addon/manifest.json"))["version"])')"
+          if [ "$version" != "$manifest_version" ]; then
+            echo "Tag version $version does not match manifest version $manifest_version" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build XPI
+        run: |
+          version="${{ steps.version.outputs.version }}"
+          xpi="zotero-settings-key-$version.xpi"
+          cd addon
+          zip -r "../$xpi" manifest.json bootstrap.js zotero-settings-key.js prefs.js content
+          cd ..
+          sha256sum "$xpi" > "$xpi.sha256"
+
+      - name: Build update manifest
+        run: |
+          version="${{ steps.version.outputs.version }}"
+          xpi="zotero-settings-key-$version.xpi"
+          hash="$(sha256sum "$xpi" | cut -d' ' -f1)"
+          cat > updates.json <<EOF
+          {
+            "addons": {
+              "zotero-settings-key@hegghammer.github.io": {
+                "updates": [
+                  {
+                    "version": "$version",
+                    "update_link": "https://github.com/Hegghammer/zotero-settings-key/releases/download/${GITHUB_REF_NAME}/$xpi",
+                    "update_hash": "sha256:$hash",
+                    "applications": {
+                      "zotero": {
+                        "strict_min_version": "9.0",
+                        "strict_max_version": "9.0.*"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+          EOF
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            zotero-settings-key-${{ steps.version.outputs.version }}.xpi
+            zotero-settings-key-${{ steps.version.outputs.version }}.xpi.sha256
+            updates.json

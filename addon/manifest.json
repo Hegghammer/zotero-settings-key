@@ -1,0 +1,15 @@
+{
+  "manifest_version": 2,
+  "name": "Zotero Settings Key",
+  "version": "0.0.1",
+  "description": "Adds a configurable keyboard shortcut for toggling Zotero Settings.",
+  "homepage_url": "https://github.com/Hegghammer/zotero-settings-key",
+  "applications": {
+    "zotero": {
+      "id": "zotero-settings-key@hegghammer.github.io",
+      "update_url": "https://github.com/Hegghammer/zotero-settings-key/releases/latest/download/updates.json",
+      "strict_min_version": "9.0",
+      "strict_max_version": "9.0.*"
+    }
+  }
+}

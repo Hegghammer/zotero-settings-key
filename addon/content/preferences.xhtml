@@ -1,0 +1,22 @@
+<vbox xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+      xmlns:html="http://www.w3.org/1999/xhtml">
+  <groupbox>
+    <label><html:h2>⌨️ Settings Key</html:h2></label>
+    <html:div style="display:flex;flex-direction:column;gap:12px;padding:6px 4px;max-width:620px;">
+      <html:label style="display:flex;flex-direction:column;gap:4px;">
+        <html:span>Settings shortcut</html:span>
+        <html:div style="display:flex;gap:6px;">
+          <html:input id="zsk-shortcut" type="text" style="flex:1;box-sizing:border-box;"
+            preference="extensions.zoteroSettingsKey.shortcut"/>
+          <html:button id="zsk-reset" type="button">Reset</html:button>
+        </html:div>
+        <html:span id="zsk-validation" style="font-size:11px;"></html:span>
+        <html:span style="color:#888;font-size:11px;">
+          Use combinations such as <html:b>accel+,</html:b>, <html:b>ctrl+alt+p</html:b>,
+          <html:b>ctrl+shift+,</html:b>, <html:b>alt+s</html:b>, or <html:b>ctrl+comma</html:b>.
+          <html:b>accel</html:b> means Ctrl on Linux/Windows and Cmd on macOS.
+        </html:span>
+      </html:label>
+    </html:div>
+  </groupbox>
+</vbox>
