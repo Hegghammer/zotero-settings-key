@@ -1,14 +1,14 @@
 // Main module, loaded by bootstrap.js.
 // Injects a <key> element so the Edit -> Settings menu shows the shortcut,
-// and registers a capturing keydown listener that actually handles Ctrl+,.
-// The listener avoids relying on XUL <key> dispatch for punctuation keys.
+// and registers a capturing keydown listener that handles the shortcut.
+// The listener avoids relying solely on XUL <key> dispatch.
 //
 // Pattern follows make-it-red's make-it-red.js.
 
 var ZoteroSettingsKey = {
   KEY_ID: 'key_zoteroSettingsKey_toggleSettings',
   PREF_SHORTCUT: 'extensions.zoteroSettingsKey.shortcut',
-  DEFAULT_SHORTCUT: 'accel+,',
+  DEFAULT_SHORTCUT: 'alt+s',
   PREF_WINDOW_TYPE: 'zotero:pref',
 
   init({ id, version, rootURI }) {
@@ -29,8 +29,8 @@ var ZoteroSettingsKey = {
       else {
         const key = doc.createXULElement('key');
         key.id = this.KEY_ID;
-        key.setAttribute('key', ',');
-        key.setAttribute('modifiers', 'accel');
+        key.setAttribute('key', 's');
+        key.setAttribute('modifiers', 'alt');
         key.setAttribute('oncommand', "Zotero.Utilities.Internal.openPreferences()");
         keyset.appendChild(key);
       }

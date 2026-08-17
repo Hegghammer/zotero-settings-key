@@ -1,14 +1,14 @@
 # Zotero Settings Key
 
-Small Zotero 9 plugin that adds a configurable keyboard shortcut for toggling Zotero Settings.
+Small Zotero 9 and 10 plugin that adds a configurable keyboard shortcut for toggling Zotero Settings.
 
-Default shortcut: `accel+,` (`Ctrl+,` on Linux/Windows, `Cmd+,` on macOS).
+Default shortcut: `Alt+S` (`alt+s`).
 
 ## Features
 
 - Toggles Zotero Settings with the configured shortcut.
 - Adds a Zotero Settings pane named `⌨️ Settings Key` for changing the shortcut.
-- Accepts shortcuts such as `accel+,`, `ctrl+comma`, `ctrl+alt+p`, `ctrl+shift+,`, and `alt+s`.
+- Accepts shortcuts such as `alt+s`, `accel+,`, `ctrl+comma`, `ctrl+alt+p`, and `ctrl+shift+,`.
 
 ## Install
 

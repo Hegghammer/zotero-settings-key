@@ -1,10 +1,10 @@
 // Loaded into the Zotero preferences window by PreferencePanes.register({ scripts }).
 // Keeps shortcut validation local to the settings pane. Runtime parsing is in
-// zotero-settings-key.js and falls back to accel+, if this pref is invalid.
+// zotero-settings-key.js and falls back to alt+s if this pref is invalid.
 
 {
   const PREF_SHORTCUT = 'extensions.zoteroSettingsKey.shortcut';
-  const DEFAULT_SHORTCUT = 'accel+,';
+  const DEFAULT_SHORTCUT = 'alt+s';
 
   function normaliseKey(key) {
     if (key === 'comma') return ',';
@@ -47,7 +47,7 @@
       validation.style.color = '#38812f';
     }
     else {
-      validation.textContent = 'Invalid shortcut. Runtime will fall back to accel+,.';
+      validation.textContent = 'Invalid shortcut. Runtime will fall back to alt+s.';
       validation.style.color = '#a33';
     }
   }

@@ -9,11 +9,11 @@ function log(msg) {
 }
 
 function install() {
-  log("Installed 0.0.1");
+  log("Installed 0.0.2");
 }
 
 async function startup({ id, version, rootURI }) {
-  log("Starting 0.0.1");
+  log("Starting 0.0.2");
   Zotero.PreferencePanes.register({
     pluginID: 'zotero-settings-key@hegghammer.github.io',
     src: rootURI + 'content/preferences.xhtml',
@@ -34,11 +34,11 @@ function onMainWindowUnload({ window }) {
 }
 
 function shutdown() {
-  log("Shutting down 0.0.1");
+  log("Shutting down 0.0.2");
   ZoteroSettingsKey.removeFromAllWindows();
   ZoteroSettingsKey = undefined;
 }
 
 function uninstall() {
-  log("Uninstalled 0.0.1");
+  log("Uninstalled 0.0.2");
 }

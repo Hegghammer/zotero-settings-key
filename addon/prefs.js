@@ -1,1 +1,1 @@
-pref("extensions.zoteroSettingsKey.shortcut", "accel+,");
+pref("extensions.zoteroSettingsKey.shortcut", "alt+s");
