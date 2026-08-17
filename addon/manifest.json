@@ -9,7 +9,7 @@
       "id": "zotero-settings-key@hegghammer.github.io",
       "update_url": "https://github.com/Hegghammer/zotero-settings-key/releases/latest/download/updates.json",
       "strict_min_version": "9.0",
-      "strict_max_version": "9.0.*"
+      "strict_max_version": "10.0.*"
     }
   }
 }
